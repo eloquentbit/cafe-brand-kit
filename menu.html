@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember &amp; Oak — Menu</title>
+<style>
+  :root {
+    --espresso: #3E2723;
+    --cream: #FFF8E1;
+    --terracotta: #D84315;
+    --sage: #7C9A92;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--espresso);
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .menu {
+    max-width: 560px;
+    width: 100%;
+    background: #fff;
+    border: 3px double var(--espresso);
+    padding: 48px 40px;
+    box-shadow: 0 8px 30px rgba(62,39,35,0.15);
+  }
+  .brand { text-align: center; margin-bottom: 8px; }
+  .brand h1 {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    color: var(--espresso);
+  }
+  .brand .tagline {
+    font-style: italic;
+    color: var(--terracotta);
+    font-size: 0.95rem;
+    margin-top: 4px;
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    color: var(--sage);
+  }
+  .divider::before, .divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--sage);
+  }
+  .divider span { font-size: 1.2rem; }
+  .section-title {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    color: var(--terracotta);
+    margin: 28px 0 12px;
+  }
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 6px 0;
+  }
+  .item .name { font-size: 1.05rem; }
+  .item .desc {
+    display: block;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: #8d6e63;
+    margin-top: 2px;
+  }
+  .item .price {
+    font-weight: bold;
+    color: var(--espresso);
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .dots {
+    flex: 1;
+    border-bottom: 1px dotted #bcaaa4;
+    margin: 0 8px;
+    transform: translateY(-4px);
+  }
+  .footer {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 0.8rem;
+    color: #8d6e63;
+    line-height: 1.6;
+  }
+  .footer .address { color: var(--sage); }
+</style>
+</head>
+<body>
+  <div class="menu">
+    <div class="brand">
+      <h1>Ember &amp; Oak</h1>
+      <div class="tagline">coffee · kitchen · community</div>
+    </div>
+    <div class="divider"><span>☕</span></div>
+
+    <div class="section-title">Coffee</div>
+    <div class="item">
+      <div><span class="name">Espresso</span></div>
+      <div class="dots"></div>
+      <div class="price">$3.00</div>
+    </div>
+    <div class="item">
+      <div><span class="name">Cortado</span><span class="desc">espresso, steamed milk</span></div>
+      <div class="dots"></div>
+      <div class="price">$4.00</div>
+    </div>
+    <div class="item">
+      <div><span class="name">Flat White</span><span class="desc">double shot, silky milk</span></div>
+      <div class="dots"></div>
+      <div class="price">$4.50</div>
+    </div>
+    <div class="item">
+      <div><span class="name">Cold Brew</span><span class="desc">steeped 18 hours</span></div>
+      <div class="dots"></div>
+      <div class="price">$4.75</div>
+    </div>
+    <div class="item">
+      <div><span class="name">Maple Latte</span><span class="desc">house-maple syrup</span></div>
+      <div class="dots"></div>
+      <div class="price">$5.25</div>
+    </div>
+
+    <div class="section-title">Bakery</div>
+    <div class="item">
+      <div><span class="name">Butter Croissant</span></div>
+      <div class="dots"></div>
+      <div class="price">$3.50</div>
+    </div>
+    <div class="item">
+      <div><span class="name">Blueberry Muffin</span></div>
+      <div class="dots"></div>
+      <div class="price">$3.25</div>
+    </div>
+    <div class="item">
+      <div><span class="name">Banana Bread</span><span class="desc">toasted, salted butter</span></div>
+      <div class="dots"></div>
+      <div class="price">$3.75</div>
+    </div>
+
+    <div class="section-title">Kitchen</div>
+    <div class="item">
+      <div><span class="name">Avocado Toast</span><span class="desc">sourdough, chili flakes, poached egg $2</span></div>
+      <div class="dots"></div>
+      <div class="price">$9.00</div>
+    </div>
+    <div class="item">
+      <div><span class="name">Grilled Cheese</span><span class="desc">three-cheese blend, tomato soup</span></div>
+      <div class="dots"></div>
+      <div class="price">$8.50</div>
+    </div>
+
+    <div class="footer">
+      <div class="address">12 Ember Lane · Open daily 7am – 3pm</div>
+      <div style="margin-top:6px">emberandoak.café</div>
+    </div>
+  </div>
+</body>
+</html>

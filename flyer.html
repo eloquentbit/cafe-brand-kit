@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember &amp; Oak — Flyer (editable)</title>
+<style>
+  :root {
+    --espresso: #3E2723;
+    --cream: #FFF8E1;
+    --terracotta: #D84315;
+    --sage: #7C9A92;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Georgia, serif;
+    background: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .flyer {
+    width: 600px;
+    min-height: 850px;
+    background: var(--cream);
+    border: 4px solid var(--espresso);
+    padding: 56px 48px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+  .flyer [contenteditable]:focus {
+    outline: 2px dashed var(--terracotta);
+    outline-offset: 4px;
+  }
+  .top { text-align: center; }
+  .logo-mark { font-size: 3rem; }
+  .flyer h1 {
+    font-size: 3rem;
+    letter-spacing: 3px;
+    color: var(--espresso);
+    margin-top: 8px;
+  }
+  .flyer .tagline {
+    font-style: italic;
+    color: var(--terracotta);
+    font-size: 1.1rem;
+    margin-top: 6px;
+  }
+  .rule {
+    height: 3px;
+    background: var(--espresso);
+    margin: 28px 0;
+    position: relative;
+  }
+  .rule::after {
+    content: "☕";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    background: var(--cream);
+    padding: 0 16px;
+    color: var(--sage);
+    font-size: 1.4rem;
+  }
+  .hero {
+    text-align: center;
+    margin: 12px 0 24px;
+  }
+  .hero .big {
+    font-size: 1.6rem;
+    color: var(--espresso);
+    line-height: 1.4;
+  }
+  .hero .big em { color: var(--terracotta); font-style: normal; }
+  .offer {
+    background: var(--espresso);
+    color: var(--cream);
+    text-align: center;
+    padding: 20px;
+    margin: 24px 0;
+  }
+  .offer .label {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.75rem;
+    color: var(--sage);
+  }
+  .offer .deal {
+    font-size: 1.5rem;
+    margin-top: 6px;
+  }
+  .offer .deal strong { color: #FFB74D; }
+  .details { margin-top: auto; text-align: center; }
+  .details .row { margin: 6px 0; font-size: 1rem; }
+  .details .row strong { color: var(--terracotta); }
+  .details .hours {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: #8d6e63;
+  }
+  .hint {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.75rem;
+    color: #999;
+    font-family: sans-serif;
+  }
+</style>
+</head>
+<body>
+  <div class="flyer">
+    <div class="top">
+      <div class="logo-mark" contenteditable="true">🔥🌳</div>
+      <h1 contenteditable="true">Ember &amp; Oak</h1>
+      <div class="tagline" contenteditable="true">coffee · kitchen · community</div>
+    </div>
+    <div class="rule"></div>
+    <div class="hero">
+      <div class="big" contenteditable="true">Grand Opening — <em>all week!</em><br>Come taste what we're about.</div>
+    </div>
+    <div class="offer">
+      <div class="label" contenteditable="true">Opening Week Special</div>
+      <div class="deal" contenteditable="true">Free pastry with any <strong>large coffee</strong></div>
+    </div>
+    <div class="details">
+      <div class="row" contenteditable="true"><strong>📍</strong> 12 Ember Lane, Riverside</div>
+      <div class="row" contenteditable="true"><strong>📞</strong> (555) 012-3456</div>
+      <div class="row" contenteditable="true"><strong>🌐</strong> emberandoak.cafe</div>
+      <div class="hours" contenteditable="true">Open daily · 7am – 3pm</div>
+    </div>
+    <div class="hint">Click any text to edit · print to A4/Letter</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember &amp; Oak — Logo Reveal</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a0f0c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    overflow: hidden;
+  }
+  .stage { text-align: center; }
+
+  .bean {
+    font-size: 4rem;
+    opacity: 0;
+    animation: beanIn 1s ease-out 0.2s forwards, beanOut 0.6s ease-in 2.2s forwards;
+  }
+  @keyframes beanIn {
+    from { opacity: 0; transform: scale(0.3) rotate(-30deg); }
+    to   { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  @keyframes beanOut {
+    to { opacity: 0; transform: scale(1.6); }
+  }
+
+  .wordmark {
+    margin-top: 20px;
+    font-size: 3.2rem;
+    letter-spacing: 6px;
+    color: #FFF8E1;
+    opacity: 0;
+    animation: wordIn 1.2s ease-out 1.4s forwards;
+  }
+  .wordmark .amp { color: #D84315; }
+  @keyframes wordIn {
+    from { opacity: 0; letter-spacing: 20px; }
+    to   { opacity: 1; letter-spacing: 6px; }
+  }
+
+  .tagline {
+    margin-top: 14px;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: #7C9A92;
+    opacity: 0;
+    animation: fadeIn 1s ease-out 2.4s forwards;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .flare {
+    position: fixed;
+    top: 50%; left: 50%;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFB74D 0%, transparent 70%);
+    transform: translate(-50%,-50%);
+    opacity: 0;
+    animation: flare 1.2s ease-out 1.2s forwards;
+    pointer-events: none;
+  }
+  @keyframes flare {
+    0%   { opacity: 0.9; width: 10px; height: 10px; }
+    100% { opacity: 0; width: 600px; height: 600px; }
+  }
+
+  .replay {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: none;
+    border: 1px solid #7C9A92;
+    color: #7C9A92;
+    padding: 8px 20px;
+    font-family: sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeIn 1s ease-out 3.4s forwards;
+    text-transform: uppercase;
+  }
+  .replay:hover { background: #7C9A92; color: #1a0f0c; }
+</style>
+</head>
+<body>
+  <div class="flare"></div>
+  <div class="stage" id="stage">
+    <div class="bean">☕</div>
+    <div class="wordmark">Ember <span class="amp">&amp;</span> Oak</div>
+    <div class="tagline">coffee · kitchen · community</div>
+  </div>
+  <button class="replay" onclick="replay()">↻ Replay</button>
+
+  <script>
+    function replay() {
+      const stage = document.getElementById('stage');
+      const clone = stage.cloneNode(true);
+      stage.replaceWith(clone);
+      const flare = document.querySelector('.flare');
+      const f = flare.cloneNode(true);
+      flare.replaceWith(f);
+    }
+  </script>
+</body>
+</html>
